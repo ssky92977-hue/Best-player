@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Skill Test</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+#game{
+    text-align:center;
+    width:700px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+#target{
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:red;
+    display:none;
+    cursor:pointer;
+}
+
+#progress{
+    width:500px;
+    height:25px;
+    background:#333;
+    margin:auto;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+#bar{
+    width:0%;
+    height:100%;
+    background:lime;
+}
+
+h1{
+    font-size:40px;
+}
+</style>
+
+</head>
+<body>
+
+<div id="game">
+    <h1>Ultimate IQ Challenge</h1>
+
+    <p id="text">
+        Click Start.<br>
+        Complete every task perfectly.<br>
+        Estimated Time: 2 Minutes
+    </p>
+
+    <div id="progress">
+        <div id="bar"></div>
+    </div>
+
+    <button onclick="startGame()" id="start">
+        START
+    </button>
+</div>
+
+<div id="target"></div>
+
+<script>
+
+let clicks=0;
+let totalNeeded=120;
+let progress=0;
+
+const target=document.getElementById("target");
+const text=document.getElementById("text");
+const bar=document.getElementById("bar");
+
+function moveTarget(){
+    target.style.left=Math.random()*(window.innerWidth-100)+"px";
+    target.style.top=Math.random()*(window.innerHeight-100)+"px";
+}
+
+function updateBar(){
+    progress=(clicks/totalNeeded)*100;
+    bar.style.width=progress+"%";
+}
+
+function startGame(){
+
+document.getElementById("start").style.display="none";
+
+text.innerHTML=
+"Task 1:<br><br>Catch the red circle 120 times.<br><br>Don't quit now.";
+
+target.style.display="block";
+
+moveTarget();
+
+}
+
+target.onclick=function(){
+
+clicks++;
+
+updateBar();
+
+moveTarget();
+
+if(clicks==20){
+text.innerHTML="Good... only 100 more.";
+}
+
+if(clicks==50){
+text.innerHTML="Halfway... maybe.";
+}
+
+if(clicks==80){
+text.innerHTML="Keep going. You're almost there.";
+}
+
+if(clicks==110){
+text.innerHTML="Just a few more...";
+}
+
+if(clicks>=totalNeeded){
+
+target.style.display="none";
+
+text.innerHTML="<h1>✔ Verification Complete...</h1>";
+
+setTimeout(()=>{
+text.innerHTML="<h2>Loading Results...</h2>";
+},2500);
+
+setTimeout(()=>{
+text.innerHTML="<h2>Analyzing...</h2>";
+},5000);
+
+setTimeout(()=>{
+text.innerHTML="<h2>Double Checking...</h2>";
+},8000);
+
+setTimeout(()=>{
+
+document.body.style.background="black";
+
+document.getElementById("game").innerHTML=`
+<h1 style="font-size:70px;color:yellow;">
+🦇 ILAN IS BATMAN 🦇
+</h1>
+
+<h2>
+Congratulations.<br>
+You just spent two minutes proving absolutely nothing.
+</h2>
+
+<button onclick="location.reload()">
+Play Again
+</button>
+`;
+
+},12000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
